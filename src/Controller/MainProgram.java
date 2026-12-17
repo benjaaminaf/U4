@@ -1,6 +1,5 @@
 package Controller;
 
-import View.MainFrame;
 import javax.swing.*;
 
 /**
@@ -13,9 +12,13 @@ import javax.swing.*;
 public class MainProgram {
 
     public static void main(String[] args) {
+<<<<<<< Updated upstream
 
         SwingUtilities.invokeLater(MainFrame::new);
         Controller c = new Controller();
 
+=======
+        SwingUtilities.invokeLater(() -> new Controller());
+>>>>>>> Stashed changes
     }
 }

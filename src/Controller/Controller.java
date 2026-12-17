@@ -21,13 +21,20 @@ public class Controller {
     private boolean[][] taken;
     private int current;
     private int moves;
+
     /**
      * Initializes the model and view components, loads standard
      * products and configures the initial state of the GUI.
+     *
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
     public Controller() {
+<<<<<<< Updated upstream
+=======
+        scores = new ScoreboardManager();
+        view = new MainFrame();
+>>>>>>> Stashed changes
     }
 
     /**
@@ -37,9 +44,7 @@ public class Controller {
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
-     public void buttonPressed(ButtonType button){
+    public void buttonPressed(ButtonType button) {
 
-        switch (button) {
-            case
-        }
     }
+}
