@@ -1,4 +1,6 @@
 package View;
 
-public class PlayerTopPanel {
+import javax.swing.*;
+
+public class PlayerTopPanel extends JPanel {
 }

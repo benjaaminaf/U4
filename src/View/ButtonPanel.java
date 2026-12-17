@@ -1,4 +1,6 @@
 package View;
 
-public class ButtonPanel {
+import javax.swing.*;
+
+public class ButtonPanel extends JPanel {
 }

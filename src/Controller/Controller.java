@@ -1,11 +1,10 @@
 
-package controller;
+package Controller;
 
 //only imports what is strictly necessary from view-package
 import Model.ScoreboardManager;
 import View.MainFrame;
-import view.MainFrame;
-import view.ButtonType;
+import View.ButtonType;
 
 /**
  * @author Benjamin Af Forselles
@@ -39,7 +38,7 @@ public class Controller {
      * @author Benjamin Af Forselles
      * @author Simon Wesslen
      */
-    public void buttonPressed(ButtonType button){
+     public void buttonPressed(ButtonType button){
 
         switch (button) {
             case

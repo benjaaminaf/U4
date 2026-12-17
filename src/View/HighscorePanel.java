@@ -1,4 +1,6 @@
 package View;
 
-public class HighscorePanel {
+import javax.swing.*;
+
+public class HighscorePanel extends JPanel {
 }
