@@ -15,7 +15,7 @@ public class MainProgram {
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(MainFrame::new);
-        controller.Controller theController = new controller.Controller();
+        Controller c = new Controller();
 
     }
 }
