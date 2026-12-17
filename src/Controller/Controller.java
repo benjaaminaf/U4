@@ -15,7 +15,7 @@ import View.ButtonType;
  * available products and updating the graphical user interface.
  */
 public class Controller {
-    private final MainFrame View;
+    private final MainFrame view;
     private final ScoreboardManager scores;
     private final int[] points = new int[2];
     private boolean[][] taken;
@@ -30,11 +30,10 @@ public class Controller {
      * @author Simon Wesslen
      */
     public Controller() {
-<<<<<<< Updated upstream
-=======
+
         scores = new ScoreboardManager();
         view = new MainFrame();
->>>>>>> Stashed changes
+
     }
 
     /**
