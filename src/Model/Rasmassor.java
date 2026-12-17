@@ -6,13 +6,13 @@ public enum Rasmassor {
     Sten(3),
     Järn(4);
 
+    private final int durability;
 
-    private final int value;
-    Rasmassor(int value) {
-        this.value = value;
+    Rasmassor(int durability) {
+        this.durability = durability;
     }
     public int getValue() {
-        return value;
+        return durability;
     }
 
 }

@@ -1,5 +1,5 @@
 package Model;
 
 public class Tile {
-    private 
+    private int durability;
 }

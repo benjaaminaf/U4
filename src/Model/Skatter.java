@@ -1,15 +1,15 @@
 package Model;
 
 public enum Skatter {
-    Koppar(1500),
-    Silver(30000),
-    Guld(40000),
-    Platinum(50000),
-    Smaragd(1500000),
-    Diamant(300000),
-    Elskrot(5);
+    Koppar(1000),
+    Silver(2500),
+    Guld(5000),
+    Platinum(10000),
+    Smaragd(15000),
+    Diamant(20000),
+    Elskrot(255);
 
-    private int value;
+    private final int value;
     private Skatter(int value) {
         this.value = value;
     }
