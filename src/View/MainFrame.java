@@ -3,6 +3,7 @@ package View;
 import Model.ScoreboardManager;
 
 import javax.swing.*;
+import javax.swing.border.Border;
 import java.awt.*;
 
 public class MainFrame extends JFrame {
@@ -66,5 +67,43 @@ public class MainFrame extends JFrame {
 
         centerPanel.add(headerPanel, BorderLayout.NORTH);
         centerPanel.add(gameBoard, BorderLayout.CENTER);
+
+        // combination
+        gamePanel = new JPanel(new BorderLayout(20, 20));
+
+        buttonPanel.setPreferredSize(new Dimension(0, 100));
+
+        gamePanel.add(leftPanel, BorderLayout.WEST);
+        gamePanel.add(centerPanel, BorderLayout.CENTER);
+        gamePanel.add(buttonPanel, BorderLayout.SOUTH);
+
+        // highscore
+        highscorePanel.setPreferredSize(new Dimension(230, 0));
+
+        // add to main panel
+        mainPanel.add(gamePanel, BorderLayout.CENTER);
+        mainPanel.add(highscorePanel, BorderLayout.EAST);
+
+        // border
+        playerTopPanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        playerBottomPanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        titlePanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        infoPanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        gameBoard.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        buttonPanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
+
+        highscorePanel.setBorder(
+                BorderFactory.createLineBorder(Color.BLACK));
     }
 }
