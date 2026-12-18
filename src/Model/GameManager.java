@@ -10,13 +10,16 @@ public class GameManager {
     private final Random random;
     private int consecutivePasses;
     private boolean gameOver;
+    private boolean extraTurn;
 
+    //Del 1
     public GameManager(String player1Name, String player2Name) {
         playerManager = new PlayerManager(player1Name, player2Name);
         random = new Random();
         consecutivePasses = 0;
         gameOver = false;
         generateBoard();
+        extraTurn = false;
     }
 
     private void generateBoard() {
@@ -52,6 +55,33 @@ public class GameManager {
 
     }
 
+    private Skatter randomTreasure() {
+        int chance = random.nextInt(100);
+        if (chance < 30) {
+            return Skatter.Elskrot;
+
+        } else if (chance < 55) {
+            return Skatter.Koppar;
+
+        } else if (chance < 75) {
+            return Skatter.Silver;
+
+        } else if (chance < 87) {
+            return Skatter.Guld;
+
+        } else if (chance < 94) {
+            return Skatter.Platinum;
+
+        } else if (chance < 98) {
+            return Skatter.Smaragd;
+
+        } else {
+            return Skatter.Diamant;
+
+        }
+
+    }
+
     private Gadgets randomGadget() {
         int chance = random.nextInt(100);
         if (chance < 40) {
@@ -72,7 +102,7 @@ public class GameManager {
         int pickaxeCount = 0;
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (board[r][c].getGadget() == Gadgets.Korp) {
+                if (board[r][c].getGadget() == Gadgets.Korp && board[r][c].getMaterial() == Rasmassor.Sten) {
                     pickaxeCount++;
                 }
             }
@@ -81,7 +111,7 @@ public class GameManager {
             int row = random.nextInt(ROWS);
             int col = random.nextInt(COLS);
             Tile tile = board[row][col];
-            if (tile.getGadget() != Gadgets.Korp) {
+            if (tile.getGadget() != Gadgets.Korp || tile.getMaterial() != Rasmassor.Sten) {
                 board[row][col] = new Tile(tile.getMaterial(), Gadgets.Korp);
                 pickaxeCount++;
             }
@@ -101,5 +131,61 @@ public class GameManager {
 
     public boolean isGameOver() {
         return gameOver;
+    }
+
+    // Del 2
+
+    public boolean dig(int row, int col) {
+        if (gameOver) {
+            return false;
+        }
+        Tile tile = getTile(row, col);
+        if (tile == null || tile.isBroken()) {
+            return false;
+        }
+        Player player = playerManager.getCurrentPlayer();
+        Tool tool = player.getSelectedTool();
+        consecutivePasses = 0;
+        extraTurn = false;
+        if (tool.canBreak(tile.getMaterial())) {
+            tile.takeDamage(tool.getDamage());
+            if (tile.isBroken()) {
+                collectReward(row, col, player);
+            }
+        }
+        if (!extraTurn) {
+            playerManager.switchPlayer();
+        }
+        return true;
+    }
+
+    private void collectReward(int row, int col, Player player) {
+        Tile tile = getTile(row, col);
+        if (tile.hasTreasure()) {
+            player.addPoints(tile.getTreasure().getValue());
+        } else if (tile.hasGadget()) {
+            Gadgets gadget = tile.getGadget();
+            switch (gadget) {
+                case Korp:
+
+                case Tryckluftsborr:
+                    player.unlockOrUpgradeTool(gadget);
+                    break;
+
+                case Sockerdricka:
+                    extraTurn = true;
+                    break;
+
+                case Dynamit:
+                    break;
+
+                default:
+                    break;
+            }
+        }
+    }
+
+    private void damageTile(int row, int col, int damage, Player player) {
+        
     }
 }

@@ -28,6 +28,10 @@ public class Tile {
         return durability;
     }
 
+    public Skatter getTreasure() {
+        return treasure;
+    }
+
     public Gadgets getGadget() {
         return gadget;
     }

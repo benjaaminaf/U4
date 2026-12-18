@@ -47,6 +47,10 @@ public class Player {
 
     }
 
+    public Tool getSelectedTool() {
+        return selectedTool;
+    }
+
     public boolean selectTool(Gadgets gadget){
         Tool tool = getTool(gadget);
         if (tool != null){
@@ -56,7 +60,7 @@ public class Player {
         return false;
     }
 
-    public void UnlockOrUpgradeTool(Gadgets gadget){
+    public void unlockOrUpgradeTool(Gadgets gadget){
         switch (gadget){
 
             case Korp:
