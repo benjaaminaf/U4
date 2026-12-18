@@ -186,6 +186,6 @@ public class GameManager {
     }
 
     private void damageTile(int row, int col, int damage, Player player) {
-        
+
     }
 }
