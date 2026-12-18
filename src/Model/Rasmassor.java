@@ -11,7 +11,7 @@ public enum Rasmassor {
     Rasmassor(int durability) {
         this.durability = durability;
     }
-    public int getValue() {
+    public int getDurability() {
         return durability;
     }
 
