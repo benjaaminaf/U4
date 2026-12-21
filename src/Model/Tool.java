@@ -1,6 +1,6 @@
 package Model;
 
-public class Tool {
+public abstract class Tool {
     private int upgradeLevel;
 
     public Tool(){
