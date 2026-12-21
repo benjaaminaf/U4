@@ -1,13 +1,12 @@
 package View;
 
 import Model.ScoreboardManager;
-
 import javax.swing.*;
 import javax.swing.border.Border;
 import java.awt.*;
+import Controller.Controller;
 
 public class MainFrame extends JFrame {
-
     private JPanel mainPanel;
     private JPanel leftPanel;
     private JPanel centerPanel;
@@ -22,8 +21,11 @@ public class MainFrame extends JFrame {
     private ButtonPanel buttonPanel;
     private HighscorePanel highscorePanel;
 
-    public MainFrame() {
+    private final Controller controller;
+
+    public MainFrame(Controller controller) {
         super("Gruv-Kramp");
+        this.controller = controller;
         setSize(1200, 800);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -41,7 +43,7 @@ public class MainFrame extends JFrame {
         // panel creation
         playerTopPanel = new PlayerTopPanel();
         playerBottomPanel = new PlayerBottomPanel();
-        gameBoard = new GameBoard();
+        gameBoard = new GameBoard(controller);
         buttonPanel = new ButtonPanel();
         highscorePanel = new HighscorePanel();
 
@@ -105,5 +107,17 @@ public class MainFrame extends JFrame {
 
         highscorePanel.setBorder(
                 BorderFactory.createLineBorder(Color.BLACK));
+    }
+
+    public void updateTile(int row, int col, String material, int durability, boolean broken) {
+        gameBoard.updateTile(row, col, material, durability, broken);
+    }
+
+    public void updatePlayer(int index, String name, int points, boolean active) {
+        if (index == 0) {
+            playerTopPanel.updatePlayer(name, points, active);
+        } else if (index == 1) {
+            playerBottomPanel.updatePlayer(name, points, active);
+        }
     }
 }

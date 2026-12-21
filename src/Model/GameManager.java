@@ -148,12 +148,10 @@ public class GameManager {
         consecutivePasses = 0;
         extraTurn = false;
         if (tool.canBreak(tile.getMaterial())) {
-            tile.takeDamage(tool.getDamage());
-            if (tile.isBroken()) {
-                collectReward(row, col, player);
-            }
+            damageTile(row, col, tool.getDamage(), player);
         }
-        if (!extraTurn) {
+        checkGameStatus();
+        if (!extraTurn && !gameOver) {
             playerManager.switchPlayer();
         }
         return true;
@@ -177,6 +175,7 @@ public class GameManager {
                     break;
 
                 case Dynamit:
+                    applyAreaEffect(row, col, player);
                     break;
 
                 default:
@@ -186,6 +185,91 @@ public class GameManager {
     }
 
     private void damageTile(int row, int col, int damage, Player player) {
+        Tile tile = getTile(row, col);
+        if (tile == null || tile.isBroken()) {
+            return;
+        }
+        tile.takeDamage(damage);
+        if (tile.isBroken()) {
+            collectReward(row, col, player);
+        }
+    }
 
+    private void applyAreaEffect(int row, int col, Player player) {
+        for (int r = row - 1; r <= row; r++) {
+            for (int c = col - 1; c <= col; c++) {
+                Tile tile = getTile(r, c);
+                if (tile != null || !tile.isBroken()) {
+                    int damage = getAreaDamage(tile);
+                    damageTile(r, c, damage, player);
+                }
+            }
+        }
+    }
+
+    private int getAreaDamage(Tile tile) {
+        switch (tile.getMaterial()) {
+            case Lera:
+
+            case Trä:
+                return tile.getDurability();
+
+            case Sten:
+                return 2;
+
+            case Järn:
+                return 1;
+
+            default:
+                return 0;
+
+        }
+    }
+
+    public boolean passTurn() {
+        if (gameOver) {
+            return false;
+        }
+        consecutivePasses++;
+        extraTurn = false;
+        if (consecutivePasses >= 2) {
+            if (playerManager.isTie()) {
+                consecutivePasses = 0;
+            } else  {
+                gameOver = true;
+                return true;
+            }
+        }
+        playerManager.switchPlayer();
+        return true;
+    }
+
+    private boolean allTilesBroken() {
+        for (int r = 0; r < ROWS; r++) {
+            for (int c = 0; c < COLS; c++) {
+                if (!board[r][c].isBroken()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private void checkGameStatus() {
+        if (allTilesBroken()) {
+            if (playerManager.isTie()) {
+                generateBoard();
+                consecutivePasses = 0;
+            } else {
+                gameOver = true;
+            }
+        }
+    }
+
+    public Player getWinner() {
+        if (gameOver) {
+            return playerManager.getWinner();
+        }
+        return null;
     }
 }
