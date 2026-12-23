@@ -9,6 +9,7 @@ import View.MainFrame;
 import Model.Tile;
 import Model.Player;
 import Model.PlayerManager;
+import java.io.IOException;
 
 /**
  * @author Benjamin Af Forselles
@@ -22,6 +23,8 @@ public class Controller {
     private final MainFrame view;
     private final ScoreboardManager scores;
     private GameManager gameManager;
+    private boolean gameResultHandled;
+
     /**
      * Initializes the model and view components, loads standard
      * products and configures the initial state of the GUI.
@@ -30,11 +33,21 @@ public class Controller {
      * @author Simon Wesslen
      */
     public Controller() {
-        scores = new ScoreboardManager();
-        view = new MainFrame(this);
         gameManager = new GameManager("Player 1", "Player 2");
+        gameResultHandled = false;
+        ScoreboardManager loadedScores = null;
+
+        try {
+            loadedScores = new ScoreboardManager()
+        } catch (IOException e) {
+            System.out.println("Error loading Scoreboard");
+        }
+
+        scores = loadedScores;
+        view = new MainFrame(this);
         updateBoard();
         updatePlayers();
+        updateHighScores();
     }
 
     /**
@@ -51,6 +64,7 @@ public class Controller {
         if (successful) {
             updateBoard();
             updatePlayers();
+            checkGameOver();
         }
     }
 
@@ -58,7 +72,8 @@ public class Controller {
         for (int r = 0; r < 8; r++) {
             for (int c = 0; c < 8; c++) {
                 Tile tile = gameManager.getTile(r, c);
-                view.updateTile(r, c, tile.getMaterial().name(), tile.getDurability(), tile.isBroken());
+                view.updateTile(r, c, tile.getMaterial().name(),
+                        tile.getDurability(), tile.isBroken());
             }
         }
     }
@@ -67,8 +82,51 @@ public class Controller {
         PlayerManager playerManager = gameManager.getPlayerManager();
         for (int index = 0; index < 2; index++) {
             Player player = playerManager.getPlayer(index);
-            boolean active = !gameManager.isGameOver() && index == playerManager.getCurrentPlayerIndex();
-            view.updatePlayer(index, player.getName(), player.getPoints(), active);
+            boolean active = !gameManager.isGameOver()
+                    && index == playerManager.getCurrentPlayerIndex();
+            view.updatePlayer(index, player.getName(),
+                    player.getPoints(), active);
+        }
+    }
+
+    //@author Benjamin Af Forselles
+    private void passPressed(){
+        boolean successful = gameManager.passTurn();
+        if (successful) {
+            updatePlayers();
+            checkGameOver();
+        }
+    }
+
+    //@author Benjamin Af Forselles
+    private void updateHighScores(){
+        if (scores != null) {
+            String[] highScores = scores.getHighScores();
+            view.updateHighScores(highScores);
+        }
+    }
+
+    //@author Benjamin Af Forselles
+    private void registerHighScore() {
+        Player winner = gameManager.getWinner();
+        if (winner != null && scores != null) {
+            try {
+                boolean registred = scores.addHighScore(winner);
+
+                if (registred) {
+                    updateHighScores();
+                }
+            } catch (IOException e) {
+                System.out.println("Error registering high scores");
+            }
+        }
+    }
+
+    //@author Benjamin Af Forselles
+    private void checkGameOver() {
+        if (gameManager.isGameOver() && !gameResultHandled) {
+            gameResultHandled = true;
+            registerHighScore();
         }
     }
 }
