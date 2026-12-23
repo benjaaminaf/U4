@@ -38,7 +38,7 @@ public class Controller {
         ScoreboardManager loadedScores = null;
 
         try {
-            loadedScores = new ScoreboardManager()
+            loadedScores = new ScoreboardManager();
         } catch (IOException e) {
             System.out.println("Error loading Scoreboard");
         }
